@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAT Test Case Generator - QA Engine</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- SheetJS for Excel Exports -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar injected via common.js -->
+        <main class="main-content">
+            <!-- Topbar injected via common.js -->
+            
+            <div class="page-body">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Generate UAT Test Cases</div>
+                    </div>
+                    
+                    <div class="alert alert-error" id="formError"></div>
+
+                    <form id="uatForm">
+                        <div class="form-row">
+                            <div class="form-col" style="flex: 1.5;">
+                                <div class="form-group">
+                                    <label class="form-label">Upload BRD/PRD Document</label>
+                                    <label for="fileUpload" class="file-upload-zone" id="dropZone">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Click or drag & drop a file here</p>
+                                        <span class="form-text">Supported formats: PDF, DOCX, TXT. Max size: 5MB</span>
+                                        <input type="file" id="fileUpload" name="fileUpload" accept=".pdf,.docx,.txt" />
+                                    </label>
+                                    <div id="fileInfo" class="mt-1 d-none" style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: rgba(0, 180, 216, 0.1); border-radius: var(--border-radius);">
+                                        <div><i class="fas fa-file-alt" style="color: var(--accent-color); margin-right: 8px;"></i> <span id="fileName"></span></div>
+                                        <button type="button" class="btn" style="padding: 4px; color: var(--error-color); background: none; min-width: 0;" onclick="removeFile()">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center" style="margin: 20px 0; position: relative;">
+                                    <hr style="border: none; border-top: 1px solid #ced4da;">
+                                    <span style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--surface-color); padding: 0 16px; color: var(--text-muted); font-weight: 500; font-size: 0.9rem;">OR</span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="manualInput">Manual Context Input</label>
+                                    <textarea id="manualInput" class="form-control" placeholder="Describe the feature or paste content manually..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-col" style="flex: 1; padding: 24px; background: #fafafa; border-radius: var(--border-radius); border: 1px solid #eaeaea;">
+                                <h4 style="margin-bottom: 20px; color: var(--secondary-color); font-weight: 600;">Optional Metadata</h4>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="epicId">Epic ID</label>
+                                    <input type="text" id="epicId" class="form-control" placeholder="e.g. FF-101">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="storyId">Story ID</label>
+                                    <input type="text" id="storyId" class="form-control" placeholder="e.g. FF-205">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="testCaseId">Base Test Case ID</label>
+                                    <input type="text" id="testCaseId" class="form-control" placeholder="e.g. TC-UAT">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-3" style="text-align: right;">
+                            <button type="submit" class="btn btn-primary" id="generateBtn">
+                                <i class="fas fa-magic"></i> Generate Cases
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Results Output Table Structure -->
+                <div class="card d-none" id="resultsCard">
+                    <div class="card-header">
+                        <div class="card-title">Generated Test Cases</div>
+                        <button class="btn btn-secondary" onclick="exportTableToExcel('casesTable', 'UAT_Test_Cases')">
+                            <i class="fas fa-file-excel" style="color: #217346;"></i> Export to Excel
+                        </button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table" id="casesTable">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 100px;">Test Case ID</th>
+                                    <th style="min-width: 200px;">Title</th>
+                                    <th style="min-width: 200px;">Preconditions</th>
+                                    <th style="min-width: 300px;">Steps</th>
+                                    <th style="min-width: 200px;">Expected Result</th>
+                                    <th style="min-width: 100px;">Priority</th>
+                                </tr>
+                            </thead>
+                            <tbody id="casesTableBody">
+                                <!-- Generated JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Footer -->
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/uat.js"></script>
+</body>
+</html>
